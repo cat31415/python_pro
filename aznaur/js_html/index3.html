@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Парковка со льготой</title>
+</head>
+<body>
+  <main>
+    <h1>Парковка со льготой</h1>
+    <p>До 15 минут включительно бесплатно. От 16 до 60 минут — 100 ₽. От 61 минуты — 200 ₽.</p>
+
+    <p>
+      <label for="minutes">Время в минутах</label>
+      <input id="minutes" type="number" min="0" step="1" required>
+    </p>
+
+    <p>
+      <label>
+        <input id="benefit" type="checkbox">
+        Льготная категория (скидка 25%)
+      </label>
+    </p>
+
+    <button id="calculate" type="button">Рассчитать</button>
+    <p id="result" role="status"></p>
+  </main>
+
+  <script>
+    // Рассчитай скидку в рублях и итог к оплате.
+  </script>
+</body>
+</html>
