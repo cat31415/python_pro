@@ -14,6 +14,25 @@
   </main>
 
   <script>
+    const count = document.querySelector("#count")
+    const increment = document.querySelector("#increment")
+    const reset = document.querySelector("#reset")
+    let total = 0
+
+    function  iNcrement() {
+      total += 1;
+      count.textContent = total
+    }
+
+    function Reset() {
+      total = 0
+      count.textContent = total
+    }
+
+    increment.addEventListener("click", iNcrement)
+    reset.addEventListener("click", Reset)
+
+
     // Добавь обработчики для обеих кнопок.
   </script>
 </body>
