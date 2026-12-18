@@ -42,7 +42,7 @@ DATABASE_URL = os.getenv(
     "DATABASE_URL",
     "postgresql+psycopg2://postgres:pass@localhost:5432/bit22",
 )
-engine = create_engine(DATABASE_URL, echo=True)
+engine = create_engine(DATABASE_URL,)
 class Tasck(BaseSql):
 
     __tablename__ = "task"
@@ -90,13 +90,13 @@ def task_to_dict(task: Tasck) -> dict:
 
 
 def select_tasks(task_id: int):
-    with session(engine) as session:
-        task = session.get(Tasck, task_id)
+    with session(engine) as sessionn:
+        task = sessionn.get(Tasck, task_id)
         return task_to_dict(task) if task else None
 
 def select_done_order_by_task():
-    with session(engine) as session:
-        tasks = session.scalars(
+    with session(engine) as sessionn:
+        tasks = sessionn.scalars(
             select(Tasck).where(Tasck.done == True).order_by(Tasck.id)
         ).all() 
         return [task_to_dict(task) for task in tasks]
@@ -104,27 +104,23 @@ def select_done_order_by_task():
 
 def select_taskss():
 
-    with session(engine) as session:
-        task = session.scalars(select(Tasck)).all()
+    with session(engine) as sessionn:
+        task = sessionn.scalars(select(Tasck)).all()
         return task
 
 
 
-def insert_task(
-    title: str, 
-    priority: str, 
-    done: bool
-    ):
+def insert_task(title: str, priority: str, done: bool):
 
     try:
-        with session(engine) as session:
+        with session(engine) as sessionn:
             task = Tasck(
                 title = title,
                 priority = priority,
                 done = done)
 
-            session.add(task)
-            session.commit()
+            sessionn.add(task)
+            sessionn.commit()
 
         return task
     except Exception:
