@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Калькулятор доставки</title>
+  <style>
+    .error {
+      color: #b91c1c;
+    }
+  </style>
+  <source srcset="script.js" type="module">
+</head>
+<body>
+  <h1>Калькулятор доставки</h1>
+
+  <label for="amount">Сумма заказа, ₽</label>
+  <input id="amount" type="number" min="1" step="1">
+  <button id="calculate" type="button">Рассчитать</button>
+
+  <p id="result" role="status"></p>
+
+  <script>
+    const amountInput = document.querySelector("#amount");
+    const calculateButton = document.querySelector("#calculate");
+    const result = document.querySelector("#result");
+
+    function getDeliveryCost(amount) {
+      if (amount >= 1500) {
+        return 0;
+      }
+
+      return 250;
+    }
+
+    function showTotal() {
+      const amount = amountInput.valueAsNumber;
+
+      if (!Number.isInteger(amount) || amount < 1) {
+        result.textContent = "Введите целую сумму от 1 ₽.";
+        result.classList.add("error");
+        return;
+      }
+
+      const delivery = getDeliveryCost(amount);
+      const total = amount + delivery;
+
+      result.textContent = `Доставка — ${delivery} ₽. Итого — ${total} ₽.`;
+      result.classList.remove("error");
+    }
+
+    calculateButton.addEventListener("click", showTotal);
+  </script>
+</body>
+</html>

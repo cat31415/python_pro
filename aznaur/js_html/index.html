@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Счётчик кликов</title>
+</head>
+<body>
+  <main>
+    <h1>Счётчик кликов</h1>
+    <p role="status">Кликов — <span id="count">0</span></p>
+    <button id="increment" type="button">Добавить 1</button>
+    <button id="reset" type="button">Сбросить</button>
+  </main>
+
+  <script>
+    const count = document.querySelector("#count")
+    const increment = document.querySelector("#increment")
+    const reset = document.querySelector("#reset")
+    let total = 0
+
+    function  iNcrement() {
+      total += 1;
+      count.textContent = total
+    }
+
+    function Reset() {
+      total = 0
+      count.textContent = total
+    }
+
+    increment.addEventListener("click", iNcrement)
+    reset.addEventListener("click", Reset)
+
+
+    // Добавь обработчики для обеих кнопок.
+  </script>
+</body>
+</html>
