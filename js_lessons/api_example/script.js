@@ -19,7 +19,7 @@ async function loadUsers() {
 
     for (const user of users) {
       const item = document.createElement("li");
-      item.textContent = user.name;
+      item.textContent = `${user.name}-${user.address.city}`
       userList.append(item);
     }
 
