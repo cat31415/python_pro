@@ -1,6 +1,11 @@
 from fastapi import FastAPI, HTTPException
 from pydantic import BaseModel
 
+class Sensor(BaseModel):
+    id = str
+    zona = str
+    limit_c = int
+
 app = FastAPI()
 
 sensors = {
@@ -38,6 +43,28 @@ def add_reading(sensor_id: str, reading: float):
         raise HTTPException(status_code=404, detail="Sensor not found")
     sensors[sensor_id]["readings_c"].append(reading)
     return {"message": "Reading added successfully"}
+
+@app.get("/sensors/{sensor_id}")
+def get_idsensor(sensor_id):
+    if sensor_id in sensors:
+        raise HTTPException(status_code=404, detail="датчик не найден")
+    return sensors[sensor_id]
+        
+@app.post("/sensors")
+def new_sensor(sensor: Sensor):
+    if sensor.id in sensors:
+        raise HTTPException(status_code=404, detail="такой датчик уже есть")
+    sensors[sensor.id] = {
+        "zone" : sensor.zona,
+        "limit_c" : sensor.limit_c
+    }
+
+@app.delete("/delet/{sensor_id}")
+def delet(sensor_id):
+    if sensor_id in sensors:
+        raise HTTPException(status_code=404, detail="датчик не найден")
+    sensors.pop(sensor_id)
+    return sensors
 
 
 # Задание 1: Создать эндпоинт для получения информации о конкретном датчике по его идентификатору.
