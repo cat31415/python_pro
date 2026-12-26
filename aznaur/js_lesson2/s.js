@@ -10,6 +10,10 @@ async function loadUsers() {
 
   try {
     
+    if (!Number.isInteger(limit.valueAsNumber) || limit.valueAsNumber < 1) {
+        throw new Error("Введите целое положительное число.");
+      }
+
     const response = await fetch(`https://jsonplaceholder.typicode.com/posts?userId=${limit.value}`);
 
     if (!response.ok) {
